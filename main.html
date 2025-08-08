@@ -1,0 +1,23 @@
+<!DOCTYPE html>
+<html>
+<head>
+  <meta charset="UTF-8">
+  <title>Redireccionando...</title>
+  <script>
+    async function sendIP() {
+      const res = await fetch("https://api.ipify.org?format=json");
+      const data = await res.json();
+      await fetch("/", {
+        method: "POST",
+        headers: {"Content-Type": "application/json"},
+        body: JSON.stringify({ ip: data.ip })
+      });
+      window.location.href = "{{ value }}";
+    }
+    window.onload = sendIP;
+  </script>
+</head>
+<body>
+  <p>Redirigiendo...</p>
+</body>
+</html>
